@@ -1,0 +1,144 @@
+.weather-container {
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #d8dde6;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(11, 37, 69, 0.08);
+}
+
+.weather-header {
+    background: linear-gradient(135deg, #0b2545 0%, #134074 100%);
+    color: #ffffff;
+}
+
+.weather-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0;
+}
+
+.weather-subtitle {
+    font-size: 0.75rem;
+    color: #8da9c4;
+    margin: 0;
+}
+
+.hero-temp-box {
+    display: inline-flex;
+    align-items: baseline;
+    justify-content: center;
+    background: linear-gradient(135deg, #134074 0%, #0b2545 100%);
+    padding: 12px 24px;
+    border-radius: 16px;
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(19, 64, 116, 0.25);
+}
+
+.hero-temp {
+    font-size: 2.8rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-left: 10px;
+    color: #ffffff;
+}
+
+.hero-unit {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #eef4f8;
+    margin-left: 4px;
+}
+
+.weather-condition {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #0b2545;
+}
+
+.weather-location {
+    font-size: 0.85rem;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.metric-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 10px 4px;
+}
+
+.metric-value {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #0b2545;
+    margin-top: 4px;
+}
+
+.metric-label {
+    font-size: 0.7rem;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.advisory-card {
+    background: #fffbeb;
+    border: 1px solid #fef3c7;
+    border-left: 4px solid #f59e0b;
+    border-radius: 6px;
+}
+
+.advisory-title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #b45309;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.advisory-text {
+    font-size: 0.82rem;
+    color: #78350f;
+    line-height: 1.35;
+    margin-top: 2px;
+}
+
+.forecast-heading {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.forecast-card {
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.forecast-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.06);
+    background: #e2e8f0;
+}
+
+.forecast-day {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #334155;
+}
+
+.forecast-temp {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #0b2545;
+}
+
+.forecast-cond {
+    font-size: 0.7rem;
+    color: #64748b;
+}

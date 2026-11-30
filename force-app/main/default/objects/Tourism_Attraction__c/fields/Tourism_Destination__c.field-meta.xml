@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Tourism_Destination__c</fullName>
+    <externalId>false</externalId>
+    <label>Tourism Destination</label>
+    <referenceTo>Tourism_Destination__c</referenceTo>
+    <relationshipLabel>Tourism Attractions</relationshipLabel>
+    <relationshipName>Tourism_Attractions</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>true</writeRequiresMasterRead>
+</CustomField>

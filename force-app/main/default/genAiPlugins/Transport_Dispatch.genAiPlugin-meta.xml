@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlugin xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Assists travelers and guests with city transportation, booking rides, matching available fleet vehicles (Sedan, SUV, Van, Auto-Rickshaw), and checking driver dispatch status.</description>
+    <developerName>Transport_Dispatch</developerName>
+    <language>en_US</language>
+    <masterLabel>Transport Dispatch</masterLabel>
+    <pluginType>Topic</pluginType>
+    <genAiPluginInstructions>
+        <description>Collect pickup location, drop location, vehicle type preference, passenger count, and tourist contact details before booking a transport request.</description>
+        <developerName>instruction_transport_booking</developerName>
+        <masterLabel>Transport Booking Intake</masterLabel>
+    </genAiPluginInstructions>
+    <genAiPluginInstructions>
+        <description>For groups larger than 4 passengers, automatically recommend a Van or multiple vehicles to ensure guest comfort and municipal transport compliance.</description>
+        <developerName>instruction_capacity_guardrail</developerName>
+        <masterLabel>Vehicle Capacity Guardrail</masterLabel>
+    </genAiPluginInstructions>
+</GenAiPlugin>

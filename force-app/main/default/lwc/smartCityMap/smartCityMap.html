@@ -1,0 +1,19 @@
+<template>
+    <lightning-card title={mapTitle} icon-name="standard:location">
+        <div class="map-container slds-p-around_small">
+            <template if:true={hasMarkers}>
+                <lightning-map
+                    map-markers={mapMarkers}
+                    zoom-level={zoomLevel}
+                    list-view="hidden">
+                </lightning-map>
+            </template>
+            <template if:false={hasMarkers}>
+                <div class="slds-text-align_center slds-p-around_medium empty-map">
+                    <lightning-icon icon-name="utility:world" size="medium"></lightning-icon>
+                    <p class="slds-m-top_x-small">Loading map coordinates...</p>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

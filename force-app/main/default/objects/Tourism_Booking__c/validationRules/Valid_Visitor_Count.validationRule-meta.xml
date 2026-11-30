@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Valid_Visitor_Count</fullName>
+    <active>true</active>
+    <description>Number of visitors must be at least 1.</description>
+    <errorConditionFormula>Number_of_Visitors__c &lt; 1</errorConditionFormula>
+    <errorDisplayField>Number_of_Visitors__c</errorDisplayField>
+    <errorMessage>Number of visitors must be at least 1.</errorMessage>
+</ValidationRule>

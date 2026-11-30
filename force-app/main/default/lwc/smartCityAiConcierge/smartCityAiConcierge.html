@@ -1,0 +1,87 @@
+<template>
+    <div class="concierge-container slds-card">
+        <!-- Concierge Header -->
+        <div class="concierge-header slds-p-around_medium">
+            <div class="slds-grid slds-grid_vertical-align-center">
+                <div class="slds-media slds-media_center slds-grow">
+                    <div class="slds-media__figure">
+                        <div class="bot-badge">
+                            <lightning-icon icon-name="utility:einstein" size="small" variant="inverse"></lightning-icon>
+                        </div>
+                    </div>
+                    <div class="slds-media__body">
+                        <h2 class="bot-title">Agentforce Smart Concierge</h2>
+                        <p class="bot-status"><span class="pulse-dot"></span> Autonomous AI Reasoning Engine Active</p>
+                    </div>
+                </div>
+                <div class="slds-no-flex">
+                    <lightning-button-icon icon-name="utility:refresh" variant="border-filled" alternative-text="Reset conversation" onclick={resetChat}></lightning-button-icon>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chat History -->
+        <div class="chat-history slds-p-around_medium" lwc:ref="chatArea">
+            <template for:each={messages} for:item="msg">
+                <div key={msg.id} class={msg.containerClass}>
+                    <div class={msg.bubbleClass}>
+                        <div class="sender-name">{msg.sender}</div>
+                        <div class="msg-content">{msg.text}</div>
+                        <template lwc:if={msg.hasAdvisory}>
+                            <div class="bot-advisory slds-m-top_x-small">
+                                <lightning-icon icon-name="utility:light_bulb" size="xx-small" class="slds-m-right_xx-small"></lightning-icon>
+                                {msg.advisory}
+                            </div>
+                        </template>
+                        <div class="msg-time">{msg.time}</div>
+                    </div>
+                </div>
+            </template>
+
+            <template lwc:if={isThinking}>
+                <div class="msg-row bot">
+                    <div class="msg-bubble bot thinking-box">
+                        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                        <span class="thinking-label">Agentforce reasoning with guardrails...</span>
+                    </div>
+                </div>
+            </template>
+        </div>
+
+        <!-- Quick Prompt Chips -->
+        <div class="quick-prompts slds-p-horizontal_medium slds-p-bottom_small">
+            <div class="quick-label slds-m-bottom_xx-small">Quick Autonomous Actions:</div>
+            <div class="chips-row">
+                <lightning-button label="☀️ Weather in Goa" size="x-small" variant="neutral" onclick={handleWeatherChip}></lightning-button>
+                <lightning-button label="✨ 2-Day Hyderabad Itinerary" size="x-small" variant="neutral" onclick={handleItineraryChip} class="slds-m-left_xx-small"></lightning-button>
+                <lightning-button label="🏰 5-Star Heritage Stays" size="x-small" variant="neutral" onclick={handleHotelsChip} class="slds-m-left_xx-small"></lightning-button>
+                <lightning-button label="🚗 VIP Airport Transit" size="x-small" variant="neutral" onclick={handleTransitChip} class="slds-m-left_xx-small"></lightning-button>
+            </div>
+        </div>
+
+        <!-- Input Bar -->
+        <div class="chat-input-bar slds-p-around_small slds-border_top">
+            <div class="slds-grid slds-grid_vertical-align-center">
+                <div class="slds-col slds-grow slds-m-right_small">
+                    <lightning-input
+                        type="text"
+                        variant="label-hidden"
+                        placeholder="Ask the Agentforce Concierge anything (e.g. Plan my trip, weather, hotels)..."
+                        value={userInput}
+                        onchange={handleInputChange}
+                        oncommit={handleSendMessage}>
+                    </lightning-input>
+                </div>
+                <div class="slds-no-flex">
+                    <lightning-button-icon
+                        icon-name="utility:send"
+                        variant="brand"
+                        alternative-text="Send"
+                        onclick={handleSendMessage}
+                        disabled={isSendDisabled}>
+                    </lightning-button-icon>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>

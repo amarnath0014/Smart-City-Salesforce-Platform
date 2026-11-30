@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningMessageChannel xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Message channel for decoupled communication across Smart City Explorer LWC components</description>
+    <isExposed>true</isExposed>
+    <lightningMessageFields>
+        <description>Search keyword</description>
+        <fieldName>searchTerm</fieldName>
+    </lightningMessageFields>
+    <lightningMessageFields>
+        <description>Selected category or star rating</description>
+        <fieldName>category</fieldName>
+    </lightningMessageFields>
+    <lightningMessageFields>
+        <description>Maximum price filter</description>
+        <fieldName>maxPrice</fieldName>
+    </lightningMessageFields>
+    <lightningMessageFields>
+        <description>Item type: Attraction or Hotel</description>
+        <fieldName>itemType</fieldName>
+    </lightningMessageFields>
+    <lightningMessageFields>
+        <description>Selected record Id</description>
+        <fieldName>recordId</fieldName>
+    </lightningMessageFields>
+    <lightningMessageFields>
+        <description>Serialized record payload</description>
+        <fieldName>recordData</fieldName>
+    </lightningMessageFields>
+    <masterLabel>SmartCityMessageChannel</masterLabel>
+</LightningMessageChannel>

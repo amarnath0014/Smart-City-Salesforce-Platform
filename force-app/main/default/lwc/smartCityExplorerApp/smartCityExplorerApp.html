@@ -1,0 +1,71 @@
+<template>
+    <div class="explorer-wrapper slds-p-around_x-small">
+        <!-- Top Banner Header -->
+        <div class="explorer-header slds-p-around_medium slds-m-bottom_medium slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+            <div class="slds-media slds-media_center">
+                <div class="slds-media__figure">
+                    <lightning-icon icon-name="standard:service_territory_location" size="large"></lightning-icon>
+                </div>
+                <div class="slds-media__body">
+                    <h1 class="explorer-main-title">Smart City Experience & Resort Hub</h1>
+                    <p class="explorer-main-sub">Coral Cloud-Tier Unified Platform: Destinations, Luxury Resorts, Live Weather Radar, Guest 360 & Agentforce AI</p>
+                </div>
+            </div>
+            <div class="header-badges slds-hide_small">
+                <span class="slds-badge slds-badge_inverse slds-m-right_xx-small">Agentforce 2.0</span>
+                <span class="slds-badge slds-theme_alt-inverse slds-m-right_xx-small">Coral Cloud Design</span>
+                <span class="slds-badge slds-theme_success">LMS Connected</span>
+            </div>
+        </div>
+
+        <!-- Master Tabset -->
+        <lightning-tabset variant="scoped">
+            <!-- Tab 1: Experience & Property Explorer -->
+            <lightning-tab label="🏛️ Explorer & Booking Gallery" value="gallery">
+                <!-- 3-Column Responsive Grid -->
+                <div class="slds-grid slds-wrap slds-gutters_small slds-p-top_small">
+                    <!-- Left Column: Interactive Filter Sidebar -->
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_12-of-12 slds-large-size_3-of-12 slds-m-bottom_small">
+                        <c-smart-city-filter></c-smart-city-filter>
+                    </div>
+
+                    <!-- Middle Column: Visual Tile List Grid -->
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_12-of-12 slds-large-size_5-of-12 slds-m-bottom_small">
+                        <c-smart-city-tile-list></c-smart-city-tile-list>
+                    </div>
+
+                    <!-- Right Column: Detail Spotlight & Geographic Map -->
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_12-of-12 slds-large-size_4-of-12 slds-m-bottom_small">
+                        <div class="slds-m-bottom_small">
+                            <c-smart-city-detail-summary></c-smart-city-detail-summary>
+                        </div>
+                        <div>
+                            <c-smart-city-map></c-smart-city-map>
+                        </div>
+                    </div>
+                </div>
+            </lightning-tab>
+
+            <!-- Tab 2: Live Weather & Travel Radar -->
+            <lightning-tab label="🌤️ Destination Weather Radar" value="weather">
+                <div class="slds-p-top_small">
+                    <c-smart-city-weather-card></c-smart-city-weather-card>
+                </div>
+            </lightning-tab>
+
+            <!-- Tab 3: Guest 360 & Loyalty Concierge -->
+            <lightning-tab label="👑 Guest 360 & Personalization" value="guest360">
+                <div class="slds-p-top_small">
+                    <c-smart-city-guest-profile-card></c-smart-city-guest-profile-card>
+                </div>
+            </lightning-tab>
+
+            <!-- Tab 4: Agentforce Autonomous AI Assistant -->
+            <lightning-tab label="🤖 Agentforce AI Concierge" value="ai">
+                <div class="slds-p-top_small">
+                    <c-smart-city-ai-concierge></c-smart-city-ai-concierge>
+                </div>
+            </lightning-tab>
+        </lightning-tabset>
+    </div>
+</template>

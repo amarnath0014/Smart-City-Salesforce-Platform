@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Related_Transport_Request__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Link to transport request if applicable</description>
+    <externalId>false</externalId>
+    <label>Related Transport Request</label>
+    <referenceTo>Transport_Request__c</referenceTo>
+    <relationshipLabel>Cases</relationshipLabel>
+    <relationshipName>Cases</relationshipName>
+    <required>false</required>
+    <type>Lookup</type>
+</CustomField>

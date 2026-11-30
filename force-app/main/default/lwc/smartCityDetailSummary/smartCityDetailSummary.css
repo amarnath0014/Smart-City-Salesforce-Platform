@@ -1,0 +1,88 @@
+.detail-card {
+    background-color: #ffffff;
+    border-radius: 8px;
+}
+
+.spotlight-name {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #0b2545;
+}
+
+.spotlight-sub {
+    font-size: 0.85rem;
+    color: #64748b;
+}
+
+.metrics-bar {
+    background-color: #f1f5f9;
+    border-radius: 6px;
+}
+
+.metric-label {
+    font-size: 0.75rem;
+    color: #64748b;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.metric-price {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: #059669;
+}
+
+.metric-rating {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #d97706;
+}
+
+.info-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #475569;
+}
+
+.info-value {
+    font-size: 0.82rem;
+    color: #1e293b;
+}
+
+.desc-box {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+}
+
+.desc-text {
+    font-size: 0.82rem;
+    color: #334155;
+    line-height: 1.4;
+}
+
+.empty-detail {
+    background-color: #f8fafc;
+    border-radius: 8px;
+}
+
+.modal-header-brand {
+    background-color: #0b2545;
+    color: #ffffff;
+}
+
+.modal-title {
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.modal-sub {
+    font-size: 0.85rem;
+    color: #64748b;
+}
+
+.total-calc-price {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #059669;
+}

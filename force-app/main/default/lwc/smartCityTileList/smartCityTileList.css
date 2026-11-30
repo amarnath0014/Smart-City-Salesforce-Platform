@@ -1,0 +1,34 @@
+.list-container {
+    min-height: 400px;
+    position: relative;
+    max-height: 680px;
+    overflow-y: auto;
+}
+
+.status-bar {
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.status-count {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #475569;
+}
+
+.empty-state {
+    background-color: #f8fafc;
+    border-radius: 8px;
+    border: 2px dashed #cbd5e1;
+    margin-top: 2rem;
+}
+
+.empty-title {
+    color: #0b2545;
+    font-weight: 700;
+}
+
+.empty-subtitle {
+    color: #64748b;
+    max-width: 400px;
+    margin: 0 auto;
+}

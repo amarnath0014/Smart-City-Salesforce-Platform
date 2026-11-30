@@ -1,0 +1,23 @@
+.explorer-wrapper {
+    background-color: #f8fafc;
+    min-height: 100vh;
+}
+
+.explorer-header {
+    background: linear-gradient(135deg, #0b2545 0%, #134074 100%);
+    border-radius: 8px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.explorer-main-title {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+}
+
+.explorer-main-sub {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    margin-top: 2px;
+}

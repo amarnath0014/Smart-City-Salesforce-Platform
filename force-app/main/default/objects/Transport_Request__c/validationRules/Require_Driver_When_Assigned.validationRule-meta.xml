@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Require_Driver_When_Assigned</fullName>
+    <active>true</active>
+    <description>An assigned driver is required when status is Assigned or In Progress.</description>
+    <errorConditionFormula>(ISPICKVAL(Status__c, 'Assigned') || ISPICKVAL(Status__c, 'In Progress')) &amp;&amp; ISBLANK(Assigned_Driver__c)</errorConditionFormula>
+    <errorDisplayField>Assigned_Driver__c</errorDisplayField>
+    <errorMessage>An assigned driver is required when status is set to Assigned or In Progress.</errorMessage>
+</ValidationRule>

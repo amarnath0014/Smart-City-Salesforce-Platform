@@ -1,0 +1,14 @@
+System.debug('Destinations: ' + [SELECT count() FROM Tourism_Destination__c]);
+System.debug('Attractions: ' + [SELECT count() FROM Tourism_Attraction__c]);
+System.debug('Hotels: ' + [SELECT count() FROM Hotel__c]);
+System.debug('Rooms: ' + [SELECT count() FROM Room__c]);
+System.debug('Restaurants: ' + [SELECT count() FROM Restaurant__c]);
+System.debug('MenuItems: ' + [SELECT count() FROM Menu_Item__c]);
+System.debug('Vehicles: ' + [SELECT count() FROM Vehicle__c]);
+System.debug('Drivers: ' + [SELECT count() FROM Driver__c]);
+System.debug('Tourists: ' + [SELECT count() FROM Contact WHERE Tourist_Type__c != null]);
+System.debug('TourismBookings: ' + [SELECT count() FROM Tourism_Booking__c]);
+System.debug('HotelReservations: ' + [SELECT count() FROM Hotel_Reservation__c]);
+System.debug('RestaurantReservations: ' + [SELECT count() FROM Restaurant_Reservation__c]);
+System.debug('TransportRequests: ' + [SELECT count() FROM Transport_Request__c]);
+System.debug('GuestServices: ' + [SELECT count() FROM Guest_Service_Request__c]);

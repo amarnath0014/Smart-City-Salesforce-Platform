@@ -1,0 +1,54 @@
+.tile-card {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    margin-bottom: 0.75rem;
+}
+
+.tile-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    border-color: #0b2545;
+}
+
+.tile-card_selected {
+    border: 2px solid #0b2545;
+    background-color: #f8fafc;
+    box-shadow: 0 4px 12px rgba(11, 37, 69, 0.15);
+}
+
+.tile-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #0b2545;
+}
+
+.tile-subtitle {
+    font-size: 0.8rem;
+    color: #64748b;
+}
+
+.tile-desc {
+    font-size: 0.82rem;
+    color: #475569;
+    line-height: 1.35;
+}
+
+.price-tag {
+    background-color: #10b981;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 2px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+    height: fit-content;
+}
+
+.rating-badge {
+    color: #f59e0b;
+    font-weight: 700;
+    font-size: 0.85rem;
+}

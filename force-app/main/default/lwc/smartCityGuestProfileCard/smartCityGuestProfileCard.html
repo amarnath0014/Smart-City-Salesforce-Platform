@@ -1,0 +1,135 @@
+<template>
+    <div class="profile-container slds-card">
+        <!-- Card Header & Guest Selector -->
+        <div class="profile-header slds-p-around_medium">
+            <div class="slds-grid slds-grid_vertical-align-center slds-wrap">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12">
+                    <div class="slds-media slds-media_center">
+                        <div class="slds-media__figure">
+                            <lightning-icon icon-name="standard:contact" size="small" alternative-text="Guest 360"></lightning-icon>
+                        </div>
+                        <div class="slds-media__body">
+                            <h2 class="profile-title">Guest 360 & Loyalty Concierge</h2>
+                            <p class="profile-subtitle">Coral Cloud-Style Unified Profile & AI Experience Personalization</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-text-align_right slds-m-top_small slds-m-top_none">
+                    <lightning-combobox
+                        name="guestSelector"
+                        label="Select Guest Profile"
+                        variant="label-hidden"
+                        value={selectedContactId}
+                        options={guestOptions}
+                        onchange={handleGuestChange}
+                        placeholder="Choose a Tourist...">
+                    </lightning-combobox>
+                </div>
+            </div>
+        </div>
+
+        <template lwc:if={isLoading}>
+            <div class="slds-p-around_large slds-text-align_center">
+                <lightning-spinner alternative-text="Loading guest profile" size="medium"></lightning-spinner>
+            </div>
+        </template>
+        <template lwc:elseif={guestProfile}>
+            <!-- Profile Hero Box -->
+            <div class="profile-hero slds-p-around_medium slds-border_bottom">
+                <div class="slds-grid slds-grid_vertical-align-center slds-wrap">
+                    <div class="slds-col slds-no-flex slds-m-right_medium">
+                        <div class="avatar-circle">
+                            <span class="avatar-initials">{initials}</span>
+                        </div>
+                    </div>
+                    <div class="slds-col slds-grow">
+                        <div class="slds-grid slds-grid_vertical-align-center slds-wrap">
+                            <h1 class="guest-name">{guestProfile.name}</h1>
+                            <span class={loyaltyClass}>{guestProfile.loyaltyTier}</span>
+                        </div>
+                        <div class="guest-meta slds-m-top_xx-small">
+                            <span class="meta-tag"><lightning-icon icon-name="utility:checkin" size="xx-small"></lightning-icon> {guestProfile.cityOfOrigin}</span>
+                            <span class="meta-tag slds-m-left_small"><lightning-icon icon-name="utility:world" size="xx-small"></lightning-icon> {guestProfile.preferredLanguage}</span>
+                            <span class="meta-tag slds-m-left_small"><lightning-icon icon-name="utility:user" size="xx-small"></lightning-icon> {guestProfile.touristType}</span>
+                        </div>
+                    </div>
+
+                    <!-- Metrics Badges -->
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-m-top_small slds-m-top_none">
+                        <div class="slds-grid slds-gutters">
+                            <div class="slds-col slds-size_6-of-12 slds-text-align_center kpi-box">
+                                <div class="kpi-number">₹{formattedSpend}</div>
+                                <div class="kpi-label">Lifetime Spend</div>
+                            </div>
+                            <div class="slds-col slds-size_6-of-12 slds-text-align_center kpi-box">
+                                <div class="kpi-number">{guestProfile.totalBookings}</div>
+                                <div class="kpi-label">Total Bookings</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Recommended Experiences Section -->
+            <div class="slds-p-around_medium">
+                <div class="slds-grid slds-grid_vertical-align-center slds-m-bottom_small">
+                    <div class="slds-col slds-grow">
+                        <div class="section-title">
+                            <lightning-icon icon-name="utility:einstein" size="x-small" variant="warning" class="slds-m-right_xx-small"></lightning-icon>
+                            Personalized AI Recommendations for {guestProfile.name}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="slds-grid slds-gutters slds-wrap">
+                    <template for:each={recommendations} for:item="rec">
+                        <div key={rec.title} class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-m-bottom_small">
+                            <div class="rec-card slds-p-around_small">
+                                <div class="slds-grid slds-grid_vertical-align-center">
+                                    <lightning-icon icon-name={rec.icon} size="small" class="slds-m-right_small"></lightning-icon>
+                                    <div>
+                                        <span class="rec-cat">{rec.category}</span>
+                                        <h4 class="rec-title">{rec.title}</h4>
+                                    </div>
+                                </div>
+                                <div class="rec-subtitle slds-m-top_xx-small">{rec.subtitle}</div>
+                                <div class="rec-reasoning slds-m-top_x-small">
+                                    <strong>AI Rationale:</strong> {rec.aiReasoning}
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+
+                <!-- Recent Bookings Log -->
+                <template lwc:if={hasRecentBookings}>
+                    <div class="slds-m-top_medium">
+                        <div class="section-title slds-m-bottom_x-small">Recent Cross-Domain Itinerary Activity</div>
+                        <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-no-row-hover custom-table">
+                            <thead>
+                                <tr class="slds-line-height_reset">
+                                    <th scope="col"><div class="slds-truncate">Experience / Service</div></th>
+                                    <th scope="col"><div class="slds-truncate">Domain</div></th>
+                                    <th scope="col"><div class="slds-truncate">Date</div></th>
+                                    <th scope="col"><div class="slds-truncate">Status</div></th>
+                                    <th scope="col" class="slds-text-align_right"><div class="slds-truncate">Amount (₹)</div></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={guestProfile.recentBookings} for:item="b">
+                                    <tr key={b.id}>
+                                        <td><strong>{b.name}</strong></td>
+                                        <td><span class="slds-badge slds-theme_shade">{b.type}</span></td>
+                                        <td>{b.dateStr}</td>
+                                        <td><span class="status-chip">{b.status}</span></td>
+                                        <td class="slds-text-align_right font-mono">₹{b.amount}</td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
+                </template>
+            </div>
+        </template>
+    </div>
+</template>

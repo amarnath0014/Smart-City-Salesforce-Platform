@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Is_Vegetarian__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Whether this item is vegetarian</description>
+    <externalId>false</externalId>
+    <label>Is Vegetarian</label>
+    <type>Checkbox</type>
+</CustomField>

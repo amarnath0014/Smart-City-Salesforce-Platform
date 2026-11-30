@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Assigned_Driver__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Assigned driver</description>
+    <externalId>false</externalId>
+    <label>Assigned Driver</label>
+    <referenceTo>Driver__c</referenceTo>
+    <relationshipLabel>Transport Requests</relationshipLabel>
+    <relationshipName>Transport_Requests</relationshipName>
+    <required>false</required>
+    <type>Lookup</type>
+</CustomField>

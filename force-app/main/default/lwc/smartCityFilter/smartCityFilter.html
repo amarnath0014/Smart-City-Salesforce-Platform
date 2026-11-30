@@ -1,0 +1,73 @@
+<template>
+    <lightning-card title="Smart Explorer Filters" icon-name="utility:filterList">
+        <div class="slds-p-around_medium filter-container">
+            <!-- Item Type Toggle -->
+            <lightning-button-group class="slds-m-bottom_small full-width-group">
+                <lightning-button 
+                    label="Attractions" 
+                    variant={attractionVariant}
+                    icon-name="standard:channel_programs"
+                    onclick={handleSelectAttraction}
+                    class="btn-half">
+                </lightning-button>
+                <lightning-button 
+                    label="Hotels & Stays" 
+                    variant={hotelVariant}
+                    icon-name="standard:household"
+                    onclick={handleSelectHotel}
+                    class="btn-half">
+                </lightning-button>
+            </lightning-button-group>
+
+            <!-- Search Keyword -->
+            <lightning-input 
+                type="search" 
+                label="Search Keyword or City" 
+                value={searchTerm}
+                placeholder="e.g. Charminar, Falaknuma, Jaipur..."
+                onchange={handleSearchChange}
+                class="slds-m-bottom_small">
+            </lightning-input>
+
+            <!-- Dynamic Category Combobox -->
+            <lightning-combobox
+                label={categoryLabel}
+                value={selectedCategory}
+                options={categoryOptions}
+                onchange={handleCategoryChange}
+                class="slds-m-bottom_small">
+            </lightning-combobox>
+
+            <!-- Price Range Slider -->
+            <div class="slds-m-bottom_medium">
+                <div class="slds-grid slds-grid_align-spread slds-m-bottom_xx-small">
+                    <span class="slds-form-element__label">Max Price Limit</span>
+                    <span class="price-badge">₹{maxPrice}</span>
+                </div>
+                <lightning-slider 
+                    value={maxPrice} 
+                    min="100" 
+                    max={sliderMax} 
+                    step={sliderStep}
+                    onchange={handlePriceChange}>
+                </lightning-slider>
+            </div>
+
+            <!-- Action Controls -->
+            <div class="slds-grid slds-grid_align-spread">
+                <lightning-button 
+                    label="Reset Filters" 
+                    icon-name="utility:clear" 
+                    variant="neutral" 
+                    onclick={handleReset}>
+                </lightning-button>
+                <lightning-button 
+                    label="Apply" 
+                    icon-name="utility:check" 
+                    variant="brand" 
+                    onclick={handleApply}>
+                </lightning-button>
+            </div>
+        </div>
+    </lightning-card>
+</template>

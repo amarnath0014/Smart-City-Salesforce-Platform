@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cuisine_Type__c</fullName>
+    <externalId>false</externalId>
+    <label>Cuisine Type</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value><fullName>Indian</fullName><default>false</default><label>Indian</label></value>
+            <value><fullName>Chinese</fullName><default>false</default><label>Chinese</label></value>
+            <value><fullName>Italian</fullName><default>false</default><label>Italian</label></value>
+            <value><fullName>Continental</fullName><default>false</default><label>Continental</label></value>
+            <value><fullName>Multi-Cuisine</fullName><default>false</default><label>Multi-Cuisine</label></value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,9 @@
+.map-container {
+    background-color: #ffffff;
+    border-radius: 8px;
+    min-height: 280px;
+}
+
+.empty-map {
+    color: #64748b;
+}

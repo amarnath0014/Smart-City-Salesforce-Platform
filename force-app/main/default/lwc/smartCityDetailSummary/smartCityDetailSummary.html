@@ -1,0 +1,127 @@
+<template>
+    <lightning-card title="Experience Spotlight" icon-name="standard:coaching">
+        <template if:true={hasSelection}>
+            <div class="slds-p-around_medium detail-card">
+                <!-- Header -->
+                <div class="slds-media slds-m-bottom_small">
+                    <div class="slds-media__figure">
+                        <lightning-icon icon-name={item.iconName} size="medium"></lightning-icon>
+                    </div>
+                    <div class="slds-media__body">
+                        <h2 class="spotlight-name">{item.name}</h2>
+                        <p class="spotlight-sub">{item.subtitle}</p>
+                    </div>
+                </div>
+
+                <!-- Price and Badges -->
+                <div class="slds-grid slds-grid_align-spread slds-m-bottom_small metrics-bar slds-p-around_x-small">
+                    <div>
+                        <span class="metric-label">Estimated Rate</span>
+                        <div class="metric-price">₹{item.price}</div>
+                    </div>
+                    <div class="slds-text-align_right">
+                        <span class="metric-label">Rating</span>
+                        <div class="metric-rating">★ {item.rating}</div>
+                    </div>
+                </div>
+
+                <!-- Attributes Table -->
+                <div class="slds-m-bottom_small">
+                    <div class="slds-grid slds-m-bottom_xx-small">
+                        <span class="info-label slds-size_1-of-3">Category:</span>
+                        <span class="info-value slds-size_2-of-3">{item.category}</span>
+                    </div>
+                    <div class="slds-grid slds-m-bottom_xx-small">
+                        <span class="info-label slds-size_1-of-3">Location:</span>
+                        <span class="info-value slds-size_2-of-3">{item.location}</span>
+                    </div>
+                    <div class="slds-grid slds-m-bottom_xx-small">
+                        <span class="info-label slds-size_1-of-3">Operating / Contact:</span>
+                        <span class="info-value slds-size_2-of-3">{item.operatingHoursOrPhone}</span>
+                    </div>
+                </div>
+
+                <!-- Description -->
+                <div class="slds-m-bottom_medium desc-box slds-p-around_small">
+                    <span class="info-label">Overview</span>
+                    <p class="desc-text slds-m-top_xx-small">{item.description}</p>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="slds-grid slds-grid_align-spread">
+                    <lightning-button 
+                        label="View Record Page" 
+                        icon-name="utility:open" 
+                        variant="neutral" 
+                        onclick={handleNavigateToRecord}>
+                    </lightning-button>
+                    <lightning-button 
+                        label="Quick Book Tour" 
+                        icon-name="utility:event" 
+                        variant="brand" 
+                        onclick={handleOpenBookingModal}>
+                    </lightning-button>
+                </div>
+            </div>
+        </template>
+
+        <template if:false={hasSelection}>
+            <div class="slds-p-around_large slds-text-align_center empty-detail">
+                <lightning-icon icon-name="utility:touch_action" size="large"></lightning-icon>
+                <p class="slds-text-heading_small slds-m-top_small">Select an Attraction or Hotel</p>
+                <p class="slds-text-color_weak slds-m-top_xx-small">Click any card from the explorer gallery to inspect live details and book tours.</p>
+            </div>
+        </template>
+
+        <!-- Quick Booking Modal Dialog -->
+        <template if:true={isModalOpen}>
+            <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open slds-modal_small" aria-modal="true">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header modal-header-brand">
+                        <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={handleCloseBookingModal}>
+                            <lightning-icon icon-name="utility:close" size="small" variant="inverse"></lightning-icon>
+                            <span class="slds-assistive-text">Close</span>
+                        </button>
+                        <h2 class="slds-text-heading_medium slds-hyphenate modal-title">Instant Tour Booking: {item.name}</h2>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <p class="slds-m-bottom_medium modal-sub">Complete your booking reservation below. Live pricing and ticket fees apply.</p>
+                        
+                        <lightning-input 
+                            type="date" 
+                            label="Planned Visit Date" 
+                            value={visitDate} 
+                            min={todayDate}
+                            onchange={handleDateChange} 
+                            required 
+                            class="slds-m-bottom_small">
+                        </lightning-input>
+
+                        <lightning-input 
+                            type="number" 
+                            label="Number of Visitors" 
+                            value={visitorCount} 
+                            min="1" 
+                            max="20"
+                            onchange={handleVisitorChange} 
+                            required 
+                            class="slds-m-bottom_small">
+                        </lightning-input>
+
+                        <div class="slds-box slds-theme_shade slds-m-top_small">
+                            <div class="slds-grid slds-grid_align-spread">
+                                <span class="slds-text-heading_small">Estimated Total Fare:</span>
+                                <span class="total-calc-price">₹{calculatedTotal}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <footer class="slds-modal__footer">
+                        <lightning-button label="Cancel" variant="neutral" onclick={handleCloseBookingModal} class="slds-m-right_x-small"></lightning-button>
+                        <lightning-button label="Confirm & Reserve Tour" variant="brand" onclick={handleConfirmBooking}></lightning-button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+        </template>
+    </lightning-card>
+</template>

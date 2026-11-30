@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Valid_Number_of_Guests</fullName>
+    <active>true</active>
+    <description>Reservation must have at least 1 guest.</description>
+    <errorConditionFormula>Number_of_Guests__c &lt; 1</errorConditionFormula>
+    <errorDisplayField>Number_of_Guests__c</errorDisplayField>
+    <errorMessage>Number of guests must be at least 1.</errorMessage>
+</ValidationRule>

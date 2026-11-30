@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlugin xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Handles guest inquiries for hotel properties, room availability lookups, pricing per night, suite upgrades, and check-in / check-out scheduling across the smart city.</description>
+    <developerName>Hotel_Booking</developerName>
+    <language>en_US</language>
+    <masterLabel>Hotel Booking</masterLabel>
+    <pluginType>Topic</pluginType>
+    <genAiPluginInstructions>
+        <description>Prompt the guest for hotel name, desired room type (Standard, Deluxe, Suite, Family), check-in date, check-out date, and total guest count before checking room inventory.</description>
+        <developerName>instruction_hotel_inquiry</developerName>
+        <masterLabel>Hotel Reservation Intake</masterLabel>
+    </genAiPluginInstructions>
+    <genAiPluginInstructions>
+        <description>Enforce that check-out date must strictly follow check-in date, and remind guests that reservations valued at 50,000 INR or above require executive approval.</description>
+        <developerName>instruction_hotel_policies</developerName>
+        <masterLabel>Hotel Policy &amp; Approval Guardrail</masterLabel>
+    </genAiPluginInstructions>
+</GenAiPlugin>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <brand>
+        <headerColor>#0B2545</headerColor>
+        <logo>SmartCityLogo</logo>
+        <logoVersion>1</logoVersion>
+        <shouldOverrideOrgTheme>false</shouldOverrideOrgTheme>
+    </brand>
+    <description>Unified command center for Smart City Tourism, Hotels, Dining, Fleet Transport, and Guest Services.</description>
+    <formFactors>Large</formFactors>
+    <formFactors>Small</formFactors>
+    <isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>
+    <isNavPersonalizationDisabled>false</isNavPersonalizationDisabled>
+    <isNavTabPersistenceDisabled>false</isNavTabPersistenceDisabled>
+    <isOmniPinnedViewEnabled>false</isOmniPinnedViewEnabled>
+    <label>Smart City Experience Hub</label>
+    <navType>Standard</navType>
+    <tabs>standard-home</tabs>
+    <tabs>Smart_City_Explorer</tabs>
+    <tabs>Tourism_Destination__c</tabs>
+    <tabs>Tourism_Attraction__c</tabs>
+    <tabs>Tourism_Booking__c</tabs>
+    <tabs>Hotel__c</tabs>
+    <tabs>Hotel_Reservation__c</tabs>
+    <tabs>Restaurant__c</tabs>
+    <tabs>Restaurant_Reservation__c</tabs>
+    <tabs>Vehicle__c</tabs>
+    <tabs>Driver__c</tabs>
+    <tabs>Transport_Request__c</tabs>
+    <tabs>Guest_Service_Request__c</tabs>
+    <tabs>standard-Contact</tabs>
+    <tabs>standard-Case</tabs>
+    <tabs>standard-report</tabs>
+    <tabs>standard-Dashboard</tabs>
+    <uiType>Lightning</uiType>
+</CustomApplication>

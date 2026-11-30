@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>60.0</apiVersion>
+    <description>Publishes Smart_City_Alert__e platform event when an Urgent Guest Service Request is created or updated.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>AlertMessage</name>
+        <dataType>String</dataType>
+        <expression>"URGENT SERVICE: " &amp; TEXT({!$Record.Category__c}) &amp; " - " &amp; {!$Record.Description__c}</expression>
+    </formulas>
+    <interviewLabel>Urgent Guest Alert Publisher {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Urgent Guest Alert Publisher</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Publish_Platform_Event</name>
+        <label>Publish Platform Event</label>
+        <locationX>176</locationX>
+        <locationY>323</locationY>
+        <inputAssignments>
+            <field>Alert_Type__c</field>
+            <value>
+                <stringValue>Urgent Guest Service</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Message__c</field>
+            <value>
+                <elementReference>AlertMessage</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Record_Id__c</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Severity__c</field>
+            <value>
+                <stringValue>Critical</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Source_Module__c</field>
+            <value>
+                <stringValue>Guest Service</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Smart_City_Alert__e</object>
+    </recordCreates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Publish_Platform_Event</targetReference>
+        </connector>
+        <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Priority__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Urgent</stringValue>
+            </value>
+        </filters>
+        <object>Guest_Service_Request__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlugin xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Assists tourists and city visitors with discovering top attractions, checking operating hours, entry fees, and planning visits across the smart city.</description>
+    <developerName>Tourism_Concierge</developerName>
+    <language>en_US</language>
+    <masterLabel>Tourism Concierge</masterLabel>
+    <pluginType>Topic</pluginType>
+    <genAiPluginInstructions>
+        <description>Always recommend attractions tailored to the visitor preference and provide accurate ticket pricing and opening hours.</description>
+        <developerName>instruction_tourism_welcome</developerName>
+        <masterLabel>Tourism Welcome &amp; Guidance</masterLabel>
+    </genAiPluginInstructions>
+</GenAiPlugin>

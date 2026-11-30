@@ -1,0 +1,42 @@
+<template>
+    <lightning-card title={cardTitle} icon-name={cardIcon}>
+        <!-- Status Bar -->
+        <div class="slds-p-horizontal_medium slds-p-bottom_x-small slds-grid slds-grid_align-spread status-bar">
+            <span class="status-count">{statusMessage}</span>
+            <span class="slds-badge slds-badge_inverse">{itemType} Hub</span>
+        </div>
+
+        <div class="slds-p-around_medium list-container">
+            <!-- Loading Spinner -->
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading smart city experiences..." size="medium"></lightning-spinner>
+            </template>
+
+            <!-- Results Grid -->
+            <template if:true={hasItems}>
+                <div class="slds-grid slds-wrap slds-gutters_small">
+                    <template for:each={items} for:item="item">
+                        <div key={item.id} class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2">
+                            <c-smart-city-tile 
+                                item={item}
+                                is-selected={item.isSelected}
+                                onselected={handleTileSelected}>
+                            </c-smart-city-tile>
+                        </div>
+                    </template>
+                </div>
+            </template>
+
+            <!-- Empty State -->
+            <template if:false={hasItems}>
+                <div class="empty-state slds-text-align_center slds-p-around_large">
+                    <lightning-icon icon-name="utility:search" size="large" variant="neutral"></lightning-icon>
+                    <h3 class="slds-text-heading_medium slds-m-top_small empty-title">No Experiences Found</h3>
+                    <p class="slds-text-body_regular slds-m-top_x-small empty-subtitle">
+                        Try adjusting your search keywords, category filters, or raising your price limit.
+                    </p>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

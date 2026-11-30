@@ -1,0 +1,22 @@
+.filter-container {
+    background-color: #ffffff;
+    border-radius: 8px;
+}
+
+.full-width-group {
+    display: flex;
+    width: 100%;
+}
+
+.btn-half {
+    flex: 1;
+}
+
+.price-badge {
+    background-color: #0b2545;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 2px 8px;
+    border-radius: 12px;
+}
