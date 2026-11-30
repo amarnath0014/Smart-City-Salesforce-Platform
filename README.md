@@ -1,5 +1,6 @@
 # 🏙️ Smart City Tourism, Hotel, Food, Transport & Guest Service Platform
-### *Enterprise Digital Ecosystem on Salesforce with Agentforce 2.0 AI & Lightning Web Components*
+### *A Unified Full-Stack Hospitality & Municipal Ecosystem on Salesforce*
+**Developed by Amarnath Reddy**
 
 <p align="center">
   <img src="assets/logo.jpg" alt="Smart City Logo" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);" />
@@ -16,28 +17,31 @@
 
 ---
 
-## 🌟 Executive Overview
+## 🌟 Why I Built This
 
-The **Smart City Tourism, Hotel, Food, Transport & Guest Service Platform** is an enterprise-grade digital operating system built natively on Salesforce. It unifies five historically fragmented municipal and hospitality domains into a single, cohesive, real-time operating hub:
+Whenever you travel to major cultural and tourist hubs like Hyderabad, Jaipur, Goa, or Bengaluru, the experience is often frustratingly fragmented. Tourists juggle four or five different apps—one for monument tickets, another for hotel reservations, a third for local cabs, and another for finding good food. Meanwhile, city tourism boards and hospitality providers operate in complete silos with disconnected spreadsheets and legacy databases.
 
-1. 🏛️ **Tourism & Sightseeing**: Destination cataloging, landmark attractions, ticketing, and scheduled visitor capacity across 4 premier smart cities (*Hyderabad, Jaipur, Goa, Bengaluru*).
-2. 🏨 **Hospitality & Resorts**: Multi-property cataloging, room inventory, non-overlapping reservation engine with mathematical collision prevention, and VIP approval workflows.
-3. 🍽️ **Culinary & Fine Dining**: Multi-cuisine restaurants, digital menus, dietary preferences, and automated table bookings.
-4. 🚗 **Smart Fleet Transit**: Electric and luxury vehicle fleet dispatching, chauffeur ratings, passenger capacity validation, and airport transit coordination.
+I built this project to prove that an entire municipal and hospitality ecosystem can run seamlessly under one unified, real-time operating hub on Salesforce.
+
+The platform unites **five core domains**:
+1. 🏛️ **Tourism & Sights**: Landmark cataloging, scheduled visitor capacity, and instant ticketing across 4 smart cities (*Hyderabad, Jaipur, Goa, Bengaluru*).
+2. 🏨 **Hospitality & Resorts**: Multi-property management, room inventory, non-overlapping reservation engine with mathematical collision prevention, and VIP high-value approvals.
+3. 🍽️ **Culinary & Fine Dining**: Restaurant discovery, multi-course regional menus, dietary preferences, and automated table bookings.
+4. 🚗 **Smart Fleet Transit**: On-demand and pre-scheduled transfers with electric sedans, luxury cruisers, and certified chauffeur assignments.
 5. 🛎️ **Omnichannel Guest Care**: 360-degree guest profiles, dynamic loyalty tier computing, automated triage, and event-driven urgent alerting via Salesforce Platform Events.
-6. 🤖 **Agentforce 2.0 Generative AI**: Autonomous reasoning engine with domain-specific topics, deterministic safety guardrails, weather telemetry radar, and multi-day smart itinerary synthesis.
+6. 🤖 **Autonomous AI Concierge**: Built with Salesforce's latest **Agentforce 2.0**, featuring grounded reasoning, destination weather telemetry, and deterministic safety guardrails.
 
 ---
 
 ## 🏆 Benchmark Reference Parity
 
-This platform incorporates and exceeds the architectural patterns of Salesforce's two flagship developer applications:
+To ensure this project reflects modern, production-grade Salesforce patterns, I benchmarked it against Salesforce's two flagship developer reference applications:
 
 ### 1. **Coral Cloud Resorts Parity** ([trailheadapps/coral-cloud](https://github.com/trailheadapps/coral-cloud.git))
 - **Destination Weather Radar**: Multi-city live meteorological telemetry with Celsius/Fahrenheit toggle and contextual AI travel advisories (`SmartCityWeatherService.cls`).
-- **Agentforce Invocable Actions**: Callable methods for weather forecasting, room availability checks, and tour bookings (`CheckSmartCityWeather.cls`, `TouristServiceAction.cls`).
+- **Agentforce Invocable Actions**: Invocable methods for weather forecasting, room availability checks, and tour bookings (`CheckSmartCityWeather.cls`, `TouristServiceAction.cls`).
 - **Guest 360 & Loyalty Engine**: Computes VIP Platinum, Gold, and Silver loyalty tiers, tracks lifetime spend, and generates personalized cross-domain recommendations (`SmartCityGuest360Controller.cls`).
-- **Autonomous AI Concierge Assistant**: Interactive conversational chat widget with prompt chips and simulated reasoning indicator (`smartCityAiConcierge`).
+- **Autonomous AI Concierge Assistant**: Interactive conversational chat widget with prompt chips and simulated reasoning indicators (`smartCityAiConcierge`).
 
 ### 2. **Dreamhouse LWC Parity** ([trailheadapps/dreamhouse-lwc](https://github.com/trailheadapps/dreamhouse-lwc.git))
 - **100% Native LWC Architecture**: Zero legacy Aura wrappers; future-proof Shadow DOM implementation.
@@ -196,8 +200,8 @@ Org-Wide Coverage:    92%
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/<your-username>/SmartCity-Salesforce-Platform.git
-cd SmartCity-Salesforce-Platform
+git clone https://github.com/amarnath0014/Smart-City-Salesforce-Platform.git
+cd Smart-City-Salesforce-Platform
 ```
 
 ### 2. Authorize Your Salesforce Org
@@ -234,10 +238,10 @@ sf org open -p /lightning/app/c__Smart_City_Experience_Hub -o SmartCity
 
 ## 📚 Complete Project Documentation
 
-- 📖 **Full Engineering Manual (Markdown)**: [`DOCUMENTATION.md`](DOCUMENTATION.md) *(Comprehensive 12-chapter manual covering schema, Apex collision algorithms, Agentforce setup, and technical viva defense)*
+- 📖 **Full Engineering Walkthrough (Markdown)**: [`DOCUMENTATION.md`](DOCUMENTATION.md) *(Detailed narrative covering why I built it, how the schema evolved, collision algorithms, Agentforce guardrails, and technical viva defense)*
 - 📄 **Master Engineering Manual (Word Document)**: [`Smart_City_Platform_Master_Manual.docx`](Smart_City_Platform_Master_Manual.docx) *(480 KB formatted document with embedded branding, data tables, code listings, and interview Q&A)*
 
 ---
 
 ## 📄 License
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+This project is open-source and available under the MIT License.
