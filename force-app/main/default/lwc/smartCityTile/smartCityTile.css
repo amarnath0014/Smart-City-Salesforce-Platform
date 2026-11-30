@@ -5,6 +5,17 @@
     cursor: pointer;
     transition: all 0.2s ease-in-out;
     margin-bottom: 0.75rem;
+    overflow: hidden;
+}
+
+.tile-media {
+    min-width: 0;
+    flex: 1;
+    margin-right: 8px;
+}
+
+.tile-media-body {
+    min-width: 0;
 }
 
 .tile-card:hover {

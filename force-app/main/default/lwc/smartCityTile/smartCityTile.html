@@ -1,11 +1,11 @@
 <template>
     <div class={tileClass} onclick={handleTileClick}>
-        <div class="tile-header slds-p-around_small slds-grid slds-grid_align-spread">
-            <div class="slds-media slds-media_center">
+        <div class="tile-header slds-p-around_small slds-grid slds-grid_align-spread slds-grid_vertical-align-start">
+            <div class="slds-media slds-media_center tile-media">
                 <div class="slds-media__figure">
                     <lightning-icon icon-name={item.iconName} size="small"></lightning-icon>
                 </div>
-                <div class="slds-media__body">
+                <div class="slds-media__body tile-media-body">
                     <h3 class="tile-title slds-truncate" title={item.name}>{item.name}</h3>
                     <p class="tile-subtitle slds-truncate">{item.subtitle}</p>
                 </div>
