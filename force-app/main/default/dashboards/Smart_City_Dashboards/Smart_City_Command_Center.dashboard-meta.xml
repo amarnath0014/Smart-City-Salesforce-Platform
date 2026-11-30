@@ -130,10 +130,9 @@
         <numberOfColumns>12</numberOfColumns>
         <rowHeight>36</rowHeight>
     </dashboardGridLayout>
-    <dashboardType>SpecifiedUser</dashboardType>
+    <dashboardType>LoggedInUser</dashboardType>
     <description>Executive Command Center monitoring tourism bookings, hotel revenue, transport fulfillment, and guest service escalations.</description>
     <isGridLayout>true</isGridLayout>
-    <runningUser>komatireddyamarnathreddy.026b63e4417f@agentforce.com</runningUser>
     <textColor>#000000</textColor>
     <title>Smart City Command Center</title>
     <titleColor>#000000</titleColor>
