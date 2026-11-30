@@ -9,8 +9,8 @@
                             <lightning-icon icon-name="standard:service_territory_location" size="small" alternative-text="Weather"></lightning-icon>
                         </div>
                         <div class="slds-media__body">
-                            <h2 class="weather-title">Smart City Weather & Travel Radar</h2>
-                            <p class="weather-subtitle">Live Meteorological Telemetry & Activity Advisories</p>
+                            <h2 class="weather-title">Smart City Weather &amp; Travel Radar</h2>
+                            <p class="weather-subtitle">Live Meteorological Telemetry &amp; Activity Advisories</p>
                         </div>
                     </div>
                 </div>
@@ -64,7 +64,7 @@
                 <div class="slds-grid slds-grid_vertical-align-center slds-wrap">
                     <div class="slds-col slds-size_1-of-1 slds-medium-size_5-of-12 slds-text-align_center slds-p-vertical_small">
                         <div class="hero-temp-box">
-                            <lightning-icon icon-name={weatherData.icon} size="large" variant="inverse" class="weather-hero-icon"></lightning-icon>
+                            <span class="hero-emoji">{weatherData.icon}</span>
                             <span class="hero-temp">{displayedTemp}</span>
                             <span class="hero-unit">{currentUnit}</span>
                         </div>
@@ -76,17 +76,17 @@
                     <div class="slds-col slds-size_1-of-1 slds-medium-size_7-of-12 slds-p-left_medium">
                         <div class="slds-grid slds-gutters slds-wrap">
                             <div class="slds-col slds-size_4-of-12 slds-text-align_center metric-card">
-                                <div class="metric-icon"><lightning-icon icon-name="utility:water" size="x-small"></lightning-icon></div>
+                                <div class="metric-emoji">💧</div>
                                 <div class="metric-value">{weatherData.humidity}%</div>
                                 <div class="metric-label">Humidity</div>
                             </div>
                             <div class="slds-col slds-size_4-of-12 slds-text-align_center metric-card">
-                                <div class="metric-icon"><lightning-icon icon-name="utility:wind" size="x-small"></lightning-icon></div>
+                                <div class="metric-emoji">💨</div>
                                 <div class="metric-value">{weatherData.windKm} km/h</div>
                                 <div class="metric-label">Wind Speed</div>
                             </div>
                             <div class="slds-col slds-size_4-of-12 slds-text-align_center metric-card">
-                                <div class="metric-icon"><lightning-icon icon-name="utility:day_sunny" size="x-small"></lightning-icon></div>
+                                <div class="metric-emoji">☀️</div>
                                 <div class="metric-value">UV {weatherData.uvIndex}</div>
                                 <div class="metric-label">UV Index</div>
                             </div>
@@ -115,7 +115,7 @@
                             <div key={f.day} class="slds-col slds-size_4-of-12">
                                 <div class="forecast-card slds-p-around_small slds-text-align_center">
                                     <div class="forecast-day">{f.day}</div>
-                                    <lightning-icon icon-name={f.icon} size="small" class="slds-m-vertical_xx-small"></lightning-icon>
+                                    <div class="forecast-emoji slds-m-vertical_xx-small">{f.icon}</div>
                                     <div class="forecast-temp">{f.displayTemp}</div>
                                     <div class="forecast-cond">{f.condition}</div>
                                 </div>

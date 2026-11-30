@@ -26,13 +26,29 @@
 
 .hero-temp-box {
     display: inline-flex;
-    align-items: baseline;
+    align-items: center;
     justify-content: center;
     background: linear-gradient(135deg, #134074 0%, #0b2545 100%);
-    padding: 12px 24px;
+    padding: 14px 26px;
     border-radius: 16px;
     color: #ffffff;
     box-shadow: 0 4px 10px rgba(19, 64, 116, 0.25);
+}
+
+.hero-emoji {
+    font-size: 2.5rem;
+    line-height: 1;
+    margin-right: 10px;
+}
+
+.metric-emoji {
+    font-size: 1.35rem;
+    line-height: 1.2;
+}
+
+.forecast-emoji {
+    font-size: 1.65rem;
+    line-height: 1.2;
 }
 
 .hero-temp {
