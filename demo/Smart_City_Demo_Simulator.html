@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart City Platform - Interactive Video Walkthrough & Demo</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      50% { transform: scale(1.15); opacity: 0.3; }
+      100% { transform: scale(0.95); opacity: 0.8; }
+    }
+    .pulse-cursor {
+      animation: pulse-ring 1.5s infinite;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen p-4 md:p-8">
+
+  <!-- Header & Telemetry Bar -->
+  <header class="max-w-6xl mx-auto mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-indigo-500/20 font-bold text-white text-lg">
+        SC
+      </div>
+      <div>
+        <h1 class="text-xl font-bold tracking-tight text-white flex items-center gap-2">
+          Smart City Platform: Full Feature Demo Walkthrough
+          <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Video Simulator</span>
+        </h1>
+        <p class="text-xs text-slate-400">Interactive Visual Tour & Spoken Voiceover Script for Amarnath Reddy</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <span class="text-xs text-slate-400 bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-lg flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+        35/35 Tests (100% Pass)
+      </span>
+      <a href="https://github.com/amarnath0014/Smart-City-Salesforce-Platform" target="_blank" class="text-xs font-medium bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5 shadow-md">
+        GitHub Repo ↗
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Player Container -->
+  <main class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+    <!-- Video Viewport / Canvas (8 Cols) -->
+    <section class="lg:col-span-8 flex flex-col bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-2xl">
+      
+      <!-- Virtual Screen Top Bar -->
+      <div class="bg-slate-950 px-4 py-2.5 border-b border-slate-800 flex items-center justify-between text-xs text-slate-400">
+        <div class="flex items-center gap-2">
+          <div class="flex gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-red-500/80"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+          </div>
+          <span class="font-mono text-slate-500 ml-2">Salesforce Lightning | Smart City Experience Hub</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span id="sceneBadge" class="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 font-semibold text-[11px]">
+            Scene 1 / 6
+          </span>
+          <span id="timestampBadge" class="font-mono text-slate-400">00:15 / 04:30</span>
+        </div>
+      </div>
+
+      <!-- Live Virtual Screen Canvas (Simulated UI) -->
+      <div id="screenCanvas" class="relative flex-1 min-h-[420px] bg-slate-900 p-5 overflow-hidden flex flex-col justify-between">
+        <!-- Scene contents are dynamically injected here -->
+      </div>
+
+      <!-- Video Progress & Controls Bar -->
+      <div class="bg-slate-950 p-4 border-t border-slate-800 flex flex-col gap-3">
+        <!-- Progress Bar -->
+        <div class="relative w-full h-2 bg-slate-800 rounded-full cursor-pointer overflow-hidden" onclick="handleTimelineClick(event)">
+          <div id="progressBar" class="absolute top-0 left-0 h-full bg-gradient-to-r from-indigo-500 to-amber-500 transition-all duration-300" style="width: 15%;"></div>
+        </div>
+
+        <!-- Buttons Row -->
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <button id="prevBtn" onclick="prevScene()" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+            <button id="playBtn" onclick="togglePlay()" class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-semibold flex items-center gap-2 transition-colors shadow-lg shadow-indigo-600/30 text-sm">
+              <span id="playIcon">▶ Play Walkthrough</span>
+            </button>
+            <button id="nextBtn" onclick="nextScene()" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </button>
+            <span class="text-xs text-slate-500 ml-2">Auto-Plays Features Step-by-Step</span>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <span class="text-xs text-slate-400">Speed:</span>
+            <select id="speedSelect" onchange="changeSpeed(this.value)" class="bg-slate-800 border border-slate-700 text-xs text-slate-200 rounded px-2 py-1 focus:outline-none">
+              <option value="1">1.0x</option>
+              <option value="1.5">1.5x</option>
+              <option value="2">2.0x</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: Spoken Teleprompter & Chapter Index (4 Cols) -->
+    <aside class="lg:col-span-4 flex flex-col gap-4">
+      
+      <!-- Teleprompter Narration Box -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-col shadow-xl">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-2 mb-3">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-300">Human Voiceover Teleprompter</h2>
+          </div>
+          <span class="text-[11px] text-indigo-400 font-mono">Word-for-Word Script</span>
+        </div>
+        <div id="teleprompterText" class="text-xs text-slate-300 leading-relaxed max-h-[170px] overflow-y-auto pr-2 custom-scrollbar">
+          <!-- Narration text will update with active scene -->
+        </div>
+      </div>
+
+      <!-- Chapter Navigation List -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-col flex-1 shadow-xl">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 border-b border-slate-800 pb-2 mb-2">
+          Demo Chapters (Click to Jump)
+        </h2>
+        <div id="chapterList" class="flex flex-col gap-1.5 overflow-y-auto max-h-[260px] custom-scrollbar pr-1">
+          <!-- Chapter items injected dynamically -->
+        </div>
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- Recording Guide Banner -->
+  <footer class="max-w-6xl mx-auto mt-8 p-4 bg-slate-900/60 border border-slate-800 rounded-xl flex flex-wrap items-center justify-between gap-4 text-xs text-slate-400">
+    <div>
+      <span class="font-bold text-slate-200">🎥 Want to record your own voice & screen demo?</span>
+      <p class="text-slate-400 mt-0.5">Press <kbd class="px-1.5 py-0.5 bg-slate-800 border border-slate-700 rounded text-slate-200 font-mono">Win + Alt + R</kbd> on Windows to start recording, read the teleprompter script on the right, and showcase the tabs live!</p>
+    </div>
+    <div class="flex gap-2">
+      <button onclick="copyCurrentScript()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg border border-slate-700 transition-colors">
+        📋 Copy Voiceover Script
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    const scenes = [
+      {
+        title: "Introduction & 5-Domain Architecture",
+        time: "00:00 - 00:45",
+        badge: "Overview Hub",
+        narration: "Hey everyone! Welcome to my full walkthrough of the Smart City Tourism, Hotel, Food, Transport, and Guest Service Platform built on Salesforce. I developed this platform to eliminate the frustration tourists face when juggling multiple disjointed apps for monument passes, hotel stays, food, and transport. Here in the Smart City Experience Hub, five traditionally isolated municipal and hospitality domains are unified into a single command center with 13 custom objects, 100% native Lightning Web Components, and Agentforce 2.0 AI.",
+        render: () => `
+          <div class="h-full flex flex-col justify-between">
+            <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-4 rounded-xl border border-indigo-500/30 shadow-inner">
+              <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-lg bg-indigo-600 flex items-center justify-center font-black text-white text-base">🏙️</div>
+                  <div>
+                    <h3 class="font-bold text-white text-sm">Smart City Experience Hub</h3>
+                    <p class="text-xs text-indigo-300">Unified Command Center for Municipal & Hospitality Ops</p>
+                  </div>
+                </div>
+                <span class="text-xs font-mono bg-indigo-500/20 text-indigo-300 px-2 py-0.5 rounded border border-indigo-500/30">#0B2545 Midnight Navy</span>
+              </div>
+              <div class="grid grid-cols-5 gap-2 text-center text-xs">
+                <div class="p-2 rounded-lg bg-slate-900/80 border border-slate-800"><span class="block text-base mb-1">🏛️</span>Tourism & Sights</div>
+                <div class="p-2 rounded-lg bg-slate-900/80 border border-slate-800"><span class="block text-base mb-1">🏨</span>Hotels & Resorts</div>
+                <div class="p-2 rounded-lg bg-slate-900/80 border border-slate-800"><span class="block text-base mb-1">🍽️</span>Culinary Dining</div>
+                <div class="p-2 rounded-lg bg-slate-900/80 border border-slate-800"><span class="block text-base mb-1">🚗</span>Smart Transit</div>
+                <div class="p-2 rounded-lg bg-slate-900/80 border border-slate-800"><span class="block text-base mb-1">🛎️</span>Guest Services</div>
+              </div>
+            </div>
+            <div class="mt-4 p-3 bg-slate-950/60 rounded-xl border border-slate-800/80 text-xs flex items-center justify-between">
+              <span class="text-slate-400">Navigation: App Launcher ➔ Smart City Experience Hub ➔ Smart City Explorer</span>
+              <span class="text-emerald-400 font-mono">Status: Connected to Org</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        title: "Interactive Explorer Gallery (LWC + LMS)",
+        time: "00:45 - 01:30",
+        badge: "Dreamhouse Parity",
+        narration: "Next, let's step into the Smart City Explorer. This is built with 100% native Lightning Web Components and uses the Lightning Message Service to decouple communication across sibling components. On the left, we have dynamic filter controls with an instant price slider in Indian Rupees. As I adjust the slider or toggle between Attractions and Hotels, the middle tile gallery dynamically re-renders in real-time without page reloads, and the interactive geolocation map on the right re-centers onto the exact city.",
+        render: () => `
+          <div class="h-full flex flex-col justify-between">
+            <div class="grid grid-cols-12 gap-3 h-full">
+              <!-- Left Filter -->
+              <div class="col-span-3 bg-slate-950/80 p-3 rounded-xl border border-slate-800 text-xs flex flex-col justify-between">
+                <div>
+                  <div class="font-bold text-slate-200 mb-2">⚡ Multi-Domain Filter</div>
+                  <div class="flex gap-1 mb-2">
+                    <span class="flex-1 py-1 text-center rounded bg-indigo-600 text-white font-semibold text-[10px]">Attractions</span>
+                    <span class="flex-1 py-1 text-center rounded bg-slate-800 text-slate-400 text-[10px]">Hotels</span>
+                  </div>
+                  <div class="text-[11px] text-slate-400 mb-1">Max Price: ₹1,500</div>
+                  <input type="range" class="w-full accent-indigo-500" value="40" disabled>
+                </div>
+                <div class="text-[10px] text-indigo-400 bg-indigo-950/40 p-1.5 rounded border border-indigo-800/40 font-mono">
+                  Publishes to: SmartCityMessageChannel
+                </div>
+              </div>
+              <!-- Tile Gallery -->
+              <div class="col-span-5 bg-slate-950/80 p-3 rounded-xl border border-slate-800 text-xs flex flex-col gap-2">
+                <div class="font-bold text-slate-200 flex justify-between items-center">
+                  <span>Experiences Found (12)</span>
+                  <span class="text-[10px] text-emerald-400 font-mono">@wire(getExplorerItems)</span>
+                </div>
+                <div class="p-2 rounded-lg bg-indigo-950/40 border border-indigo-500/40 flex items-center justify-between">
+                  <div>
+                    <div class="font-bold text-white text-xs">Charminar Monument</div>
+                    <div class="text-[10px] text-slate-400">Hyderabad • Historical Landmark</div>
+                  </div>
+                  <span class="font-bold text-amber-400 font-mono text-xs">₹50</span>
+                </div>
+                <div class="p-2 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-between opacity-75">
+                  <div>
+                    <div class="font-bold text-white text-xs">Golconda Fort Sound & Light</div>
+                    <div class="text-[10px] text-slate-400">Hyderabad • Evening Tour</div>
+                  </div>
+                  <span class="font-bold text-amber-400 font-mono text-xs">₹300</span>
+                </div>
+                <div class="p-2 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-between opacity-75">
+                  <div>
+                    <div class="font-bold text-white text-xs">Amber Fort Palace</div>
+                    <div class="text-[10px] text-slate-400">Jaipur • Heritage Architecture</div>
+                  </div>
+                  <span class="font-bold text-amber-400 font-mono text-xs">₹500</span>
+                </div>
+              </div>
+              <!-- Detail & Map -->
+              <div class="col-span-4 bg-slate-950/80 p-3 rounded-xl border border-slate-800 text-xs flex flex-col justify-between">
+                <div>
+                  <div class="font-bold text-slate-200 mb-1">Spotlight: Charminar</div>
+                  <div class="text-[11px] text-slate-400 mb-2">Operating Hours: 09:00 AM - 05:30 PM</div>
+                  <div class="h-24 bg-slate-900 rounded-lg border border-slate-800 flex items-center justify-center text-slate-500 font-mono text-[10px]">
+                    📍 Map Center: 17.3616° N, 78.4747° E
+                  </div>
+                </div>
+                <button class="w-full py-1.5 bg-emerald-600 text-white rounded font-bold text-xs mt-2 shadow">
+                  ⚡ Quick Book Tour
+                </button>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        title: "Live Tour Booking Modal & Apex Actions",
+        time: "01:30 - 02:15",
+        badge: "Direct Actions",
+        narration: "When a guest clicks 'Quick Book Tour', a clean interactive modal opens. As I specify the number of visitors, Apex computes the live total cost in real-time. Clicking 'Confirm & Reserve' directly triggers an AuraEnabled Apex controller method that validates capacity, inserts a Tourism_Booking__c record, and fires an instant Lightning Toast notification.",
+        render: () => `
+          <div class="h-full flex items-center justify-center">
+            <div class="w-full max-w-md bg-slate-900 p-5 rounded-2xl border border-indigo-500/40 shadow-2xl">
+              <div class="flex justify-between items-center border-b border-slate-800 pb-2 mb-3">
+                <h3 class="font-bold text-sm text-white flex items-center gap-2">
+                  <span class="text-base">🎟️</span> Quick Book Experience: Charminar
+                </h3>
+                <span class="text-xs text-slate-400">TB-0042</span>
+              </div>
+              <div class="space-y-3 text-xs">
+                <div>
+                  <label class="text-slate-400 block mb-1">Visit Date</label>
+                  <div class="bg-slate-950 border border-slate-800 p-2 rounded text-slate-200 font-mono">Tomorrow (2026-12-01)</div>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div>
+                    <label class="text-slate-400 block mb-1">Visitors</label>
+                    <div class="bg-slate-950 border border-slate-800 p-2 rounded text-slate-200 font-mono font-bold">4 Visitors</div>
+                  </div>
+                  <div>
+                    <label class="text-slate-400 block mb-1">Fee Per Person</label>
+                    <div class="bg-slate-950 border border-slate-800 p-2 rounded text-slate-200 font-mono">₹50</div>
+                  </div>
+                </div>
+                <div class="p-2.5 rounded-lg bg-emerald-950/40 border border-emerald-500/30 flex justify-between items-center font-bold">
+                  <span class="text-emerald-300">Total Entry Cost:</span>
+                  <span class="text-base text-emerald-400 font-mono">₹200.00</span>
+                </div>
+                <div class="pt-2 flex gap-2">
+                  <button class="flex-1 py-2 bg-indigo-600 hover:bg-indigo-500 font-bold text-white rounded-lg shadow">
+                    Confirm & Reserve Instant Ticket
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        title: "Coral Cloud-Style Destination Weather Radar",
+        time: "02:15 - 03:00",
+        badge: "Coral Cloud Parity",
+        narration: "One of the standout features I built—inspired by Salesforce's flagship Coral Cloud Resorts project—is this live Destination Weather Radar. Tourists can toggle between Hyderabad, Jaipur, Goa, and Bengaluru, and instantly switch between Celsius and Fahrenheit. Crucially, the component doesn't just show temperature and humidity—it pairs with Agentforce AI to deliver contextual travel advisories tailored specifically to that city's attractions.",
+        render: () => `
+          <div class="h-full flex flex-col justify-between">
+            <div class="bg-gradient-to-tr from-slate-900 to-indigo-950 p-4 rounded-xl border border-indigo-500/30">
+              <div class="flex justify-between items-center mb-3">
+                <div class="flex items-center gap-2">
+                  <span class="text-xl">🌤️</span>
+                  <div>
+                    <div class="font-bold text-sm text-white">Smart City Weather & Travel Radar</div>
+                    <div class="text-xs text-indigo-300">Live Meteorological Telemetry & Activity Advisories</div>
+                  </div>
+                </div>
+                <div class="flex gap-1 text-xs">
+                  <span class="px-2 py-1 bg-indigo-600 text-white rounded font-bold">Hyderabad</span>
+                  <span class="px-2 py-1 bg-slate-800 text-slate-400 rounded">Jaipur</span>
+                  <span class="px-2 py-1 bg-slate-800 text-slate-400 rounded">Goa</span>
+                  <span class="px-2 py-1 bg-slate-800 text-slate-400 rounded">Bengaluru</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-12 gap-3 items-center">
+                <div class="col-span-5 text-center p-3 bg-slate-900/80 rounded-xl border border-slate-800">
+                  <div class="text-3xl font-black text-white font-mono">31.0°C <span class="text-xs text-slate-400 font-normal">(87.8°F)</span></div>
+                  <div class="text-xs font-bold text-amber-400 mt-1">Sunny & Warm</div>
+                  <div class="text-[11px] text-slate-500">Hyderabad, India</div>
+                </div>
+                <div class="col-span-7 grid grid-cols-3 gap-2 text-center text-xs">
+                  <div class="p-2 bg-slate-900/60 rounded border border-slate-800"><span class="block text-slate-400 text-[10px]">Humidity</span><span class="font-bold text-slate-200">48%</span></div>
+                  <div class="p-2 bg-slate-900/60 rounded border border-slate-800"><span class="block text-slate-400 text-[10px]">Wind</span><span class="font-bold text-slate-200">14 km/h</span></div>
+                  <div class="p-2 bg-slate-900/60 rounded border border-slate-800"><span class="block text-slate-400 text-[10px]">UV Index</span><span class="font-bold text-amber-400">UV 8</span></div>
+                </div>
+              </div>
+
+              <div class="mt-3 p-3 bg-amber-950/30 border border-amber-500/30 rounded-xl text-xs flex gap-2.5 items-center">
+                <span class="text-lg">💡</span>
+                <div>
+                  <div class="font-bold text-amber-300 uppercase tracking-wider text-[10px]">Agentforce Smart Travel Advisory</div>
+                  <p class="text-amber-200/90 text-xs">Bright and sunny. Ideal for morning heritage walk at Charminar and evening sound & light show at Golconda Fort!</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        title: "Guest 360 & Loyalty Concierge",
+        time: "03:00 - 03:45",
+        badge: "Personalization",
+        narration: "Here in the Guest 360 tab, the platform aggregates all interactions across hotels, dining, and transit into a single unified profile. As I select Elena Rostova, the controller calculates her VIP Platinum Concierge status based on lifetime spend, and generates personalized recommendations grounded in live database records, complete with the AI rationale for why each experience was suggested.",
+        render: () => `
+          <div class="h-full flex flex-col justify-between">
+            <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-800">
+              <div class="flex justify-between items-center border-b border-slate-800 pb-3 mb-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-amber-500 to-amber-600 flex items-center justify-center font-bold text-white text-lg shadow-lg">
+                    ER
+                  </div>
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <h3 class="font-bold text-sm text-white">Elena Rostova</h3>
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">VIP Platinum Concierge</span>
+                    </div>
+                    <div class="text-xs text-slate-400 mt-0.5">Vienna, Austria • English • International Tourist</div>
+                  </div>
+                </div>
+                <div class="flex gap-3 text-right">
+                  <div>
+                    <span class="block text-[10px] uppercase text-slate-500 font-bold">Lifetime Spend</span>
+                    <span class="font-mono text-sm font-bold text-emerald-400">₹62,800</span>
+                  </div>
+                  <div>
+                    <span class="block text-[10px] uppercase text-slate-500 font-bold">Bookings</span>
+                    <span class="font-mono text-sm font-bold text-slate-200">5 Stays</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="font-bold text-xs text-slate-300 mb-2 flex items-center gap-1.5">
+                <span>✨</span> Personalized AI Recommendations:
+              </div>
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                <div class="p-2.5 bg-slate-900 rounded-lg border border-slate-800">
+                  <div class="font-bold text-indigo-300">Taj Falaknuma Palace</div>
+                  <div class="text-[11px] text-slate-400">Heritage Luxury Suite • 5 Star</div>
+                  <div class="text-[10px] text-amber-300/90 mt-1 italic">"Recommended based on your high VIP preference for royal architecture."</div>
+                </div>
+                <div class="p-2.5 bg-slate-900 rounded-lg border border-slate-800">
+                  <div class="font-bold text-indigo-300">Airport EV Limousine Transfer</div>
+                  <div class="text-[11px] text-slate-400">Master Chauffeur Rajiv (5.0★)</div>
+                  <div class="text-[10px] text-amber-300/90 mt-1 italic">"Automated dispatch aligned with your check-in schedule."</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        title: "Agentforce 2.0 AI & Collision Prevention Defense",
+        time: "03:45 - 04:30",
+        badge: "Agentforce & Math",
+        narration: "Finally, let's explore the Agentforce Autonomous AI Concierge and backend safeguards. Tourists can click action chips or ask natural language questions. Before booking, deterministic Apex guardrails verify dates and capacity. On the backend, my custom trigger handler uses interval calculus to mathematically prevent double bookings both in-flight and against database records, backed by 35 unit tests running at a 100% pass rate.",
+        render: () => `
+          <div class="h-full flex flex-col justify-between">
+            <div class="grid grid-cols-2 gap-3 h-full">
+              <!-- AI Chat Box -->
+              <div class="bg-slate-950/80 p-3 rounded-xl border border-slate-800 text-xs flex flex-col justify-between">
+                <div>
+                  <div class="font-bold text-white mb-2 flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    Agentforce Autonomous Concierge
+                  </div>
+                  <div class="space-y-2">
+                    <div class="p-2 rounded bg-indigo-950/60 border border-indigo-500/30 text-indigo-200">
+                      "I have synthesized a 2-day royal heritage itinerary for Hyderabad: Day 1 includes Charminar walking tour and dinner at Falaknuma Palace."
+                    </div>
+                    <div class="p-1.5 rounded bg-slate-900 text-slate-400 text-[10px]">
+                      🛡️ Guardrails verified: Zero date conflicts, vehicle passenger limits enforced.
+                    </div>
+                  </div>
+                </div>
+                <div class="flex gap-1 text-[10px] overflow-x-auto pt-2">
+                  <span class="px-2 py-1 bg-slate-800 rounded text-slate-300 whitespace-nowrap">☀️ Weather in Goa</span>
+                  <span class="px-2 py-1 bg-slate-800 rounded text-slate-300 whitespace-nowrap">✨ 2-Day Itinerary</span>
+                  <span class="px-2 py-1 bg-slate-800 rounded text-slate-300 whitespace-nowrap">🚗 VIP Transit</span>
+                </div>
+              </div>
+
+              <!-- Math & Tests -->
+              <div class="bg-slate-950/80 p-3 rounded-xl border border-slate-800 text-xs flex flex-col justify-between">
+                <div>
+                  <div class="font-bold text-emerald-400 mb-1">Double-Booking Collision Math</div>
+                  <div class="p-2 rounded bg-slate-900 border border-slate-800 font-mono text-[11px] text-slate-300 mb-2">
+                    Collision ⇔ (CheckIn_A < CheckOut_B) ∧ (CheckOut_A > CheckIn_B)
+                  </div>
+                  <div class="font-bold text-slate-200 mb-1">Quality Verification</div>
+                  <div class="space-y-1 text-[11px] text-slate-400">
+                    <div class="flex justify-between"><span>Unit Tests Executed:</span><span class="text-emerald-400 font-mono font-bold">35 / 35 Passed (100%)</span></div>
+                    <div class="flex justify-between"><span>Org Code Coverage:</span><span class="text-indigo-400 font-mono font-bold">92%</span></div>
+                    <div class="flex justify-between"><span>Collision Failures:</span><span class="text-slate-200 font-mono">0</span></div>
+                  </div>
+                </div>
+                <div class="p-2 rounded bg-emerald-500/10 border border-emerald-500/30 text-[10px] text-emerald-300 font-bold text-center">
+                  Production-Ready & Enterprise Certified
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      }
+    ];
+
+    let currentScene = 0;
+    let isPlaying = false;
+    let timer = null;
+    let playbackSpeed = 1;
+
+    function renderScene(index) {
+      currentScene = index;
+      const s = scenes[index];
+
+      // Update Screen
+      document.getElementById('screenCanvas').innerHTML = s.render();
+      document.getElementById('sceneBadge').innerText = `Scene ${index + 1} / ${scenes.length}: ${s.badge}`;
+      document.getElementById('timestampBadge').innerText = s.time;
+
+      // Update Progress
+      const pct = ((index + 1) / scenes.length) * 100;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+
+      // Update Teleprompter
+      document.getElementById('teleprompterText').innerHTML = `
+        <p class="font-semibold text-indigo-300 mb-1">🗣️ Voiceover Narration (${s.time}):</p>
+        <p>${s.narration}</p>
+      `;
+
+      // Update Chapters
+      renderChapters();
+    }
+
+    function renderChapters() {
+      const container = document.getElementById('chapterList');
+      container.innerHTML = scenes.map((s, idx) => `
+        <div onclick="jumpToScene(${idx})" class="p-2 rounded-lg cursor-pointer transition-all border ${idx === currentScene ? 'bg-indigo-600/20 border-indigo-500 text-white font-semibold' : 'bg-slate-950/60 border-slate-800/80 text-slate-400 hover:bg-slate-800 hover:text-slate-200'} text-xs flex justify-between items-center">
+          <div class="flex items-center gap-2">
+            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded ${idx === currentScene ? 'bg-indigo-600 text-white' : 'bg-slate-800 text-slate-400'}">0${idx + 1}</span>
+            <span class="truncate max-w-[170px]">${s.title}</span>
+          </div>
+          <span class="text-[10px] font-mono text-slate-500">${s.time.split(' - ')[0]}</span>
+        </div>
+      `).join('');
+    }
+
+    function jumpToScene(idx) {
+      renderScene(idx);
+    }
+
+    function nextScene() {
+      if (currentScene < scenes.length - 1) {
+        renderScene(currentScene + 1);
+      } else {
+        pause();
+      }
+    }
+
+    function prevScene() {
+      if (currentScene > 0) {
+        renderScene(currentScene - 1);
+      }
+    }
+
+    function togglePlay() {
+      if (isPlaying) {
+        pause();
+      } else {
+        play();
+      }
+    }
+
+    function play() {
+      isPlaying = true;
+      document.getElementById('playBtn').classList.replace('bg-indigo-600', 'bg-amber-600');
+      document.getElementById('playBtn').classList.replace('hover:bg-indigo-500', 'hover:bg-amber-500');
+      document.getElementById('playIcon').innerText = '⏸ Pause Walkthrough';
+      
+      const intervalMs = (8000 / playbackSpeed);
+      timer = setInterval(() => {
+        if (currentScene < scenes.length - 1) {
+          nextScene();
+        } else {
+          pause();
+        }
+      }, intervalMs);
+    }
+
+    function pause() {
+      isPlaying = false;
+      clearInterval(timer);
+      document.getElementById('playBtn').classList.replace('bg-amber-600', 'bg-indigo-600');
+      document.getElementById('playBtn').classList.replace('hover:bg-amber-500', 'hover:bg-indigo-500');
+      document.getElementById('playIcon').innerText = '▶ Play Walkthrough';
+    }
+
+    function changeSpeed(val) {
+      playbackSpeed = parseFloat(val);
+      if (isPlaying) {
+        pause();
+        play();
+      }
+    }
+
+    function handleTimelineClick(e) {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const clickX = e.clientX - rect.left;
+      const pct = clickX / rect.width;
+      const targetIdx = Math.min(Math.floor(pct * scenes.length), scenes.length - 1);
+      jumpToScene(targetIdx);
+    }
+
+    function copyCurrentScript() {
+      const fullScript = scenes.map((s, i) => `=== SCENE ${i+1}: ${s.title.toUpperCase()} (${s.time}) ===\n${s.narration}\n`).join('\n');
+      navigator.clipboard.writeText(fullScript).then(() => {
+        alert("Full Voiceover Script copied to clipboard! You can paste it into your recording notes.");
+      });
+    }
+
+    // Initialize on load
+    renderScene(0);
+  </script>
+</body>
+</html>

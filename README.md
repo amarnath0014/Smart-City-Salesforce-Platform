@@ -33,6 +33,15 @@ The platform unites **five core domains**:
 
 ---
 
+## 🎥 Live Platform Demo Walkthrough
+
+Watch the full **1080p Full HD walkthrough** recorded directly inside the live Salesforce org (covering the 100% Native LWC Explorer, exact GPS mapping, Quick Tour Booking, Destination Weather Radar, Guest 360 Loyalty, Agentforce AI Concierge, and the Live Executive Command Center Dashboard):
+
+- 🎬 **Subtitled Screen Recording (MP4)**: [`demo/Smart_City_Demo_Subtitled.mp4`](demo/Smart_City_Demo_Subtitled.mp4) *(1m 45s, 1080p HD)*
+- 💻 **Interactive Feature Simulator**: [`demo/Smart_City_Demo_Simulator.html`](demo/Smart_City_Demo_Simulator.html)
+
+---
+
 ## 🏆 Benchmark Reference Parity
 
 To ensure this project reflects modern, production-grade Salesforce patterns, I benchmarked it against Salesforce's two flagship developer reference applications:
