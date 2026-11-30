@@ -1,21 +1,21 @@
 <template>
     <div class={tileClass} onclick={handleTileClick}>
-        <div class="tile-header slds-p-around_small slds-grid slds-grid_align-spread slds-grid_vertical-align-start">
-            <div class="slds-media slds-media_center tile-media">
-                <div class="slds-media__figure">
+        <div class="tile-header">
+            <div class="tile-left">
+                <div class="tile-icon">
                     <lightning-icon icon-name={item.iconName} size="small"></lightning-icon>
                 </div>
-                <div class="slds-media__body tile-media-body">
-                    <h3 class="tile-title slds-truncate" title={item.name}>{item.name}</h3>
-                    <p class="tile-subtitle slds-truncate">{item.subtitle}</p>
+                <div class="tile-text">
+                    <h3 class="tile-title" title={item.name}>{item.name}</h3>
+                    <p class="tile-subtitle">{item.subtitle}</p>
                 </div>
             </div>
             <span class="price-tag">₹{item.price}</span>
         </div>
 
-        <div class="tile-body slds-p-horizontal_small slds-p-bottom_small">
-            <p class="tile-desc slds-line-clamp_2">{item.description}</p>
-            <div class="slds-grid slds-grid_align-spread slds-m-top_x-small">
+        <div class="tile-body">
+            <p class="tile-desc">{item.description}</p>
+            <div class="tile-footer">
                 <span class="slds-badge slds-badge_lightest">{item.category}</span>
                 <span class="rating-badge">★ {item.rating}</span>
             </div>

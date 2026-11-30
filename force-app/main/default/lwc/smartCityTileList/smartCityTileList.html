@@ -1,7 +1,7 @@
 <template>
     <lightning-card title={cardTitle} icon-name={cardIcon}>
         <!-- Status Bar -->
-        <div class="slds-p-horizontal_medium slds-p-bottom_x-small slds-grid slds-grid_align-spread status-bar">
+        <div class="slds-p-horizontal_medium slds-p-bottom_x-small slds-grid slds-grid_align-spread slds-grid_vertical-align-center status-bar">
             <span class="status-count">{statusMessage}</span>
             <span class="slds-badge slds-badge_inverse">{itemType} Hub</span>
         </div>
@@ -14,9 +14,9 @@
 
             <!-- Results Grid -->
             <template if:true={hasItems}>
-                <div class="slds-grid slds-wrap slds-gutters_small">
+                <div class="tiles-grid">
                     <template for:each={items} for:item="item">
-                        <div key={item.id} class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2">
+                        <div key={item.id} class="tile-slot">
                             <c-smart-city-tile 
                                 item={item}
                                 is-selected={item.isSelected}
