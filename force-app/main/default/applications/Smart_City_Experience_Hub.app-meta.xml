@@ -4,7 +4,7 @@
         <headerColor>#0B2545</headerColor>
         <logo>SmartCityLogo</logo>
         <logoVersion>1</logoVersion>
-        <shouldOverrideOrgTheme>false</shouldOverrideOrgTheme>
+        <shouldOverrideOrgTheme>true</shouldOverrideOrgTheme>
     </brand>
     <description>Unified command center for Smart City Tourism, Hotels, Dining, Fleet Transport, and Guest Services.</description>
     <formFactors>Large</formFactors>
